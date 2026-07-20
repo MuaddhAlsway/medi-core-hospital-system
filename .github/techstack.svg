@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="next" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#000"/>
+      <stop offset="100%" stop-color="#333"/>
+    </linearGradient>
+    <linearGradient id="ts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3178c6"/>
+      <stop offset="100%" stop-color="#235a97"/>
+    </linearGradient>
+    <linearGradient id="tailwind" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="turso" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ff8d2"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="react" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#61dafb"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="docker" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2496ed"/>
+      <stop offset="100%" stop-color="#1d63a0"/>
+    </linearGradient>
+    <linearGradient id="zod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3068b7"/>
+      <stop offset="100%" stop-color="#1e4791"/>
+    </linearGradient>
+    <linearGradient id="zustand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="jest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c21325"/>
+      <stop offset="100%" stop-color="#99151f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bg)" rx="16"/>
+
+  <!-- Title -->
+  <text x="400" y="44" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700" letter-spacing="1">TECH STACK</text>
+  <line x1="300" y1="56" x2="500" y2="56" stroke="#475569" stroke-width="1"/>
+
+  <!-- Row 1: Framework & Language -->
+  <!-- Next.js -->
+  <rect x="30" y="78" width="170" height="80" rx="12" fill="url(#next)" stroke="#333" stroke-width="1.5"/>
+  <text x="115" y="108" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Next.js 16</text>
+  <text x="115" y="126" text-anchor="middle" fill="#94a3b8" font-size="11">React Framework</text>
+  <text x="115" y="145" text-anchor="middle" fill="#64748b" font-size="10">App Router + SSR</text>
+
+  <!-- TypeScript -->
+  <rect x="220" y="78" width="170" height="80" rx="12" fill="url(#ts)" stroke="#3178c6" stroke-width="1.5"/>
+  <text x="305" y="108" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">TypeScript</text>
+  <text x="305" y="126" text-anchor="middle" fill="#c8d8f0" font-size="11">v5.7</text>
+  <text x="305" y="145" text-anchor="middle" fill="#93b0d9" font-size="10">Strict Mode</text>
+
+  <!-- React -->
+  <rect x="410" y="78" width="170" height="80" rx="12" fill="url(#react)" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="495" y="108" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">React 19</text>
+  <text x="495" y="126" text-anchor="middle" fill="#dff6ff" font-size="11">Server Components</text>
+  <text x="495" y="145" text-anchor="middle" fill="#a8dff5" font-size="10">Hooks + Context</text>
+
+  <!-- Tailwind -->
+  <rect x="600" y="78" width="170" height="80" rx="12" fill="url(#tailwind)" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="685" y="108" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Tailwind CSS</text>
+  <text x="685" y="126" text-anchor="middle" fill="#cffafe" font-size="11">v4 (CSS-first)</text>
+  <text x="685" y="145" text-anchor="middle" fill="#99f6e4" font-size="10">shadcn/ui</text>
+
+  <!-- Row 2: Database & Validation -->
+  <!-- Turso -->
+  <rect x="30" y="178" width="240" height="80" rx="12" fill="url(#turso)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="150" y="208" text-anchor="middle" fill="#022c22" font-size="14" font-weight="700">Turso (libSQL)</text>
+  <text x="150" y="226" text-anchor="middle" fill="#064e3b" font-size="11">Edge Database</text>
+  <text x="150" y="245" text-anchor="middle" fill="#065f46" font-size="10">@libsql/client</text>
+
+  <!-- Zod -->
+  <rect x="290" y="178" width="170" height="80" rx="12" fill="url(#zod)" stroke="#3068b7" stroke-width="1.5"/>
+  <text x="375" y="208" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Zod v4</text>
+  <text x="375" y="226" text-anchor="middle" fill="#c8d8f0" font-size="11">Schema Validation</text>
+  <text x="375" y="245" text-anchor="middle" fill="#93b0d9" font-size="10">Type-safe</text>
+
+  <!-- Zustand -->
+  <rect x="480" y="178" width="140" height="80" rx="12" fill="url(#zustand)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="550" y="208" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Zustand</text>
+  <text x="550" y="226" text-anchor="middle" fill="#fde68a" font-size="11">State Mgmt</text>
+  <text x="550" y="245" text-anchor="middle" fill="#fbbf24" font-size="10">v5</text>
+
+  <!-- Recharts -->
+  <rect x="640" y="178" width="130" height="80" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="705" y="208" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Recharts</text>
+  <text x="705" y="226" text-anchor="middle" fill="#94a3b8" font-size="11">Charts</text>
+  <text x="705" y="245" text-anchor="middle" fill="#64748b" font-size="10">v3</text>
+
+  <!-- Row 3: Testing & Deployment -->
+  <!-- Jest -->
+  <rect x="30" y="278" width="170" height="80" rx="12" fill="url(#jest)" stroke="#c21325" stroke-width="1.5"/>
+  <text x="115" y="308" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Jest 30</text>
+  <text x="115" y="326" text-anchor="middle" fill="#fecaca" font-size="11">Testing</text>
+  <text x="115" y="345" text-anchor="middle" fill="#fca5a5" font-size="10">ts-jest</text>
+
+  <!-- Docker -->
+  <rect x="220" y="278" width="170" height="80" rx="12" fill="url(#docker)" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="305" y="308" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Docker</text>
+  <text x="305" y="326" text-anchor="middle" fill="#b3d9f2" font-size="11">Multi-stage Build</text>
+  <text x="305" y="345" text-anchor="middle" fill="#80b9e8" font-size="10">docker-compose</text>
+
+  <!-- Vercel Analytics -->
+  <rect x="410" y="278" width="170" height="80" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="495" y="308" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Vercel Analytics</text>
+  <text x="495" y="326" text-anchor="middle" fill="#94a3b8" font-size="11">Monitoring</text>
+  <text x="495" y="345" text-anchor="middle" fill="#64748b" font-size="10">@vercel/analytics</text>
+
+  <!-- WebSocket -->
+  <rect x="600" y="278" width="170" height="80" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="685" y="308" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">WebSocket + SSE</text>
+  <text x="685" y="326" text-anchor="middle" fill="#94a3b8" font-size="11">Real-time</text>
+  <text x="685" y="345" text-anchor="middle" fill="#64748b" font-size="10">Event Streaming</text>
+
+  <!-- Footer -->
+  <line x1="50" y1="390" x2="750" y2="390" stroke="#334155" stroke-width="1"/>
+  <text x="400" y="418" text-anchor="middle" fill="#64748b" font-size="11">Authentication · RBAC · Audit Logging · HIPAA Compliance</text>
+  <text x="400" y="438" text-anchor="middle" fill="#475569" font-size="10">~30 API Route Groups · 27 Pages · 50+ Components</text>
+
+  <!-- Badges row -->
+  <rect x="220" y="458" width="80" height="22" rx="11" fill="#3178c6"/>
+  <text x="260" y="473" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">TypeScript</text>
+  <rect x="310" y="458" width="80" height="22" rx="11" fill="#06b6d4"/>
+  <text x="350" y="473" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Tailwind</text>
+  <rect x="400" y="458" width="80" height="22" rx="11" fill="#34d399"/>
+  <text x="440" y="473" text-anchor="middle" fill="#022c22" font-size="10" font-weight="600">Turso</text>
+  <rect x="490" y="458" width="60" height="22" rx="11" fill="#3b82f6"/>
+  <text x="520" y="473" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">React</text>
+</svg>
