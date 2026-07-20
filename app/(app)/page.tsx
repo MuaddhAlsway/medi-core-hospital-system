@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import {
   AlertTriangle,
   Info,
@@ -36,8 +37,8 @@ export default function DashboardPage() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/api/patients').then((r) => r.json()),
-      fetch('/api/appointments').then((r) => r.json()),
+      fetch(API_BASE + '/api/patients').then((r) => r.json()),
+      fetch(API_BASE + '/api/appointments').then((r) => r.json()),
     ]).then(([patData, aptData]) => {
       const pats = patData.rows ?? (Array.isArray(patData) ? patData : [])
       const apts = aptData.rows ?? (Array.isArray(aptData) ? aptData : [])

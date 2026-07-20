@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { Plus, MoreHorizontal, Clock, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -28,9 +29,9 @@ export default function AppointmentsPage() {
 
   useEffect(() => { fetchAppts(); fetchRefs() }, [])
 
-  const fetchAppts = async () => { const r = await fetch('/api/appointments'); setAppointments(await r.json()) }
+  const fetchAppts = async () => { const r = await fetch(API_BASE + '/api/appointments'); setAppointments(await r.json()) }
   const fetchRefs = async () => {
-    const [p, d] = await Promise.all([fetch('/api/patients'), fetch('/api/doctors')])
+    const [p, d] = await Promise.all([fetch(API_BASE + '/api/patients'), fetch(API_BASE + '/api/doctors')])
     setPatients(await p.json()); setDocs(await d.json())
   }
 
@@ -38,17 +39,17 @@ export default function AppointmentsPage() {
 
   const handleSave = async () => {
     const body = { ...form }
-    await fetch('/api/appointments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    await fetch(API_BASE + '/api/appointments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     setShow(false); setSelected(null); fetchAppts()
   }
 
   const updateStatus = async (id: string, status: string) => {
-    await fetch('/api/appointments', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status }) })
+    await fetch(API_BASE + '/api/appointments', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status }) })
     setSelected(null); fetchAppts()
   }
 
   const handleDelete = async (id: string) => {
-    await fetch('/api/appointments', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+    await fetch(API_BASE + '/api/appointments', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     fetchAppts()
   }
 

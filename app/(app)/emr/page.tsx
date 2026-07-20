@@ -1,119 +1,149 @@
-import { FileText, AlertTriangle, Pill, FlaskConical, Stethoscope } from 'lucide-react'
+'use client'
+
+import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
+import { FileText, AlertTriangle, Pill, FlaskConical, Stethoscope, Search, Plus, Minimize2, Maximize2, ChevronDown, ChevronUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageHeader } from '@/components/dashboard/page-header'
 import { Badge } from '@/components/ui/badge'
 import { AvatarInitials } from '@/components/ui/avatar-initials'
-import { db } from '@/lib/db'
+import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
-
-export const dynamic = 'force-dynamic'
 
 const typeIcon: Record<string, typeof FileText> = { Diagnosis: Stethoscope, Medication: Pill, Lab: FlaskConical, Procedure: FileText, Visit: Stethoscope }
 const typeColor: Record<string, string> = { Diagnosis: 'bg-info/12 text-info', Medication: 'bg-success/12 text-success', Lab: 'bg-chart-2/15 text-chart-2', Procedure: 'bg-primary/10 text-primary', Visit: 'bg-secondary text-secondary-foreground' }
 
-export default async function EmrPage() {
-  const [patientResult, timelineResult, medsResult, allergiesResult, vitalsResult] = await Promise.all([
-    db.execute('SELECT * FROM patients ORDER BY id LIMIT 1'),
-    db.execute('SELECT * FROM emr_timeline ORDER BY date DESC'),
-    db.execute('SELECT * FROM emr_medications'),
-    db.execute('SELECT * FROM emr_allergies'),
-    db.execute('SELECT * FROM vitals'),
-  ])
-  const rowsTo = <T,>(rows: unknown): T[] => (rows as T[])
-  const patient = rowsTo<{ id: string; name: string }>(patientResult.rows)[0]
-  const timeline = rowsTo<{ id: number; date: string; title: string; type: string; detail: string; provider: string }>(timelineResult.rows)
-  const emrMedications = rowsTo<{ id: number; name: string; dose: string; started: string; status: string }>(medsResult.rows)
-  const emrAllergies = rowsTo<{ id: number; allergen: string; reaction: string; severity: string }>(allergiesResult.rows)
-  const vitals = rowsTo<{ id: number; label: string; value: string; unit: string; status: string }>(vitalsResult.rows)
+export default function EmrPage() {
+  const [patient, setPatient] = useState<any>(null)
+  const [timeline, setTimeline] = useState<any[]>([])
+  const [meds, setMeds] = useState<any[]>([])
+  const [allergies, setAllergies] = useState<any[]>([])
+  const [vitals, setVitals] = useState<any[]>([])
+  const [search, setSearch] = useState('')
+  const [expandedEntries, setExpandedEntries] = useState<Set<string>>(new Set())
+  const [expandedMeds, setExpandedMeds] = useState<Set<string>>(new Set())
+  const [expandedAllergies, setExpandedAllergies] = useState<Set<string>>(new Set())
+
+  useEffect(() => {
+    Promise.all([
+      fetch(API_BASE + '/api/emr').then(r => r.json()),
+    ]).then(([data]) => {
+      if (data.patient) setPatient(data.patient)
+      if (data.timeline) setTimeline(data.timeline)
+      if (data.medications) setMeds(data.medications)
+      if (data.allergies) setAllergies(data.allergies)
+      if (data.vitals) setVitals(data.vitals)
+    })
+  }, [])
+
+  const toggleEntry = (id: string) => { const n = new Set(expandedEntries); n.has(id) ? n.delete(id) : n.add(id); setExpandedEntries(n) }
+  const toggleMed = (id: string) => { const n = new Set(expandedMeds); n.has(id) ? n.delete(id) : n.add(id); setExpandedMeds(n) }
+  const toggleAllergy = (id: string) => { const n = new Set(expandedAllergies); n.has(id) ? n.delete(id) : n.add(id); setExpandedAllergies(n) }
+
+  const filteredTimeline = timeline.filter(e => e.entry?.toLowerCase().includes(search.toLowerCase()) || e.type?.toLowerCase().includes(search.toLowerCase()))
 
   return (
     <>
-      <PageHeader title="Electronic Medical Records" description="Patient clinical records, history, and vitals.">
-        <Button size="sm" variant="outline"><FileText className="size-4" /> Export</Button>
+      <PageHeader title="Electronic Medical Records" description="Patient EMR timeline, medications, allergies, and vitals">
+        <div className="relative w-full max-w-xs">
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input placeholder="Search records..." className="pl-9" value={search} onChange={e => setSearch(e.target.value)} />
+        </div>
       </PageHeader>
 
       <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-4">
-        {vitals.map((v) => (
-          <Card key={v.id}>
-            <CardContent className="p-4">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{v.label}</p>
-              <p className="mt-1 text-2xl font-semibold tabular-nums">{v.value}<span className="ml-1 text-sm font-normal text-muted-foreground">{v.unit}</span></p>
-              <Badge variant={v.status === 'normal' ? 'success' : 'warning'} className="mt-2">{v.status}</Badge>
-            </CardContent>
-          </Card>
-        ))}
+        <Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Patient</p><p className="text-lg font-semibold">{patient?.name ?? '—'}</p></CardContent></Card>
+        <Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">DOB / Age</p><p className="text-lg font-semibold">{patient?.age ? `${patient.age} yrs` : '—'}</p></CardContent></Card>
+        <Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Blood Type</p><p className="text-lg font-semibold">{patient?.blood_type ?? '—'}</p></CardContent></Card>
+        <Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Allergies</p><p className="text-lg font-semibold">{allergies.length}</p></CardContent></Card>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader className="flex-row items-center justify-between">
-            <div>
-              <CardTitle>Clinical Timeline</CardTitle>
-              <p className="text-sm text-muted-foreground">Recent events for {patient?.name}</p>
-            </div>
-            {patient && <div className="flex items-center gap-2"><AvatarInitials name={patient.name} className="size-8" /><span className="text-sm font-medium">{patient.name}</span></div>}
-          </CardHeader>
-          <CardContent>
-            <div className="flex flex-col gap-3">
-              {timeline.map((event) => {
-                const Icon = typeIcon[event.type] ?? FileText
-                return (
-                  <div key={event.id} className="flex gap-3 rounded-lg border border-border p-3">
-                    <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg', typeColor[event.type])}>
+          <CardHeader><CardTitle className="text-base">Timeline</CardTitle></CardHeader>
+          <CardContent className="space-y-2">
+            {filteredTimeline.length === 0 ? (
+              <p className="py-8 text-center text-sm text-muted-foreground">No records found.</p>
+            ) : filteredTimeline.map(e => {
+              const Icon = typeIcon[e.type] ?? FileText
+              const isExpanded = expandedEntries.has(e.id)
+              return (
+                <div key={e.id} className="rounded-lg border p-3">
+                  <button onClick={() => toggleEntry(e.id)} className="flex w-full items-start gap-3 text-left">
+                    <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg', typeColor[e.type] ?? 'bg-muted text-muted-foreground')}>
                       <Icon className="size-4" />
                     </span>
-                    <div className="min-w-0 flex-1">
+                    <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="text-sm font-medium">{event.title}</p>
-                        <Badge variant="outline" className="text-[10px]">{event.type}</Badge>
+                        <p className="text-sm font-medium">{e.type}</p>
+                        <Badge variant="outline" className="text-[10px]">{e.date}</Badge>
                       </div>
-                      <p className="mt-0.5 text-xs text-muted-foreground">{event.detail}</p>
-                      <div className="mt-1 flex items-center gap-2 text-[11px] text-muted-foreground/70">
-                        <span>{event.date}</span><span>·</span><span>{event.provider}</span>
+                      <p className="mt-0.5 text-xs text-muted-foreground">Dr. {e.provider ?? 'Unknown'}</p>
+                    </div>
+                    {isExpanded ? <ChevronUp className="size-4 shrink-0 text-muted-foreground" /> : <ChevronDown className="size-4 shrink-0 text-muted-foreground" />}
+                  </button>
+                  {isExpanded && e.entry && <p className="mt-2 text-sm leading-relaxed text-muted-foreground border-t pt-2">{e.entry}</p>}
+                </div>
+              )
+            })}
+          </CardContent>
+        </Card>
+
+        <div className="space-y-4">
+          <Card>
+            <CardHeader><CardTitle className="text-base">Active Medications</CardTitle></CardHeader>
+            <CardContent className="space-y-2">
+              {meds.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">No medications.</p> : meds.map(m => {
+                const isExpanded = expandedMeds.has(m.id)
+                return (
+                  <div key={m.id} className="rounded-lg border p-2.5">
+                    <button onClick={() => toggleMed(m.id)} className="flex w-full items-center justify-between text-left">
+                      <div>
+                        <p className="text-sm font-medium">{m.medication}</p>
+                        <p className="text-xs text-muted-foreground">{m.dosage} · {m.frequency}</p>
                       </div>
+                      <Badge variant={m.status === 'Active' ? 'default' : 'secondary'} className="text-[10px]">{m.status ?? 'Active'}</Badge>
+                    </button>
+                    {isExpanded && <p className="mt-1.5 text-xs text-muted-foreground border-t pt-1.5">Prescribed: {m.prescribed_date ?? 'Unknown'} · {m.notes ?? ''}</p>}
+                  </div>
+                )
+              })}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader><CardTitle className="text-base">Allergies</CardTitle></CardHeader>
+            <CardContent className="space-y-2">
+              {allergies.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">No allergies on record.</p> : allergies.map(a => {
+                const isExpanded = expandedAllergies.has(a.id)
+                return (
+                  <div key={a.id} className="flex items-start gap-2 rounded-lg border p-2.5">
+                    <AlertTriangle className={cn('mt-0.5 size-4 shrink-0', a.severity === 'Severe' ? 'text-destructive' : a.severity === 'Moderate' ? 'text-warning' : 'text-muted-foreground')} />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium">{a.allergen}</p>
+                      <p className="text-xs text-muted-foreground">{a.severity} · {a.reaction}</p>
                     </div>
                   </div>
                 )
               })}
-            </div>
-          </CardContent>
-        </Card>
-
-        <div className="flex flex-col gap-4">
-          <Card>
-            <CardHeader className="flex-row items-center gap-2">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-success/12 text-success"><Pill className="size-4" /></span>
-              <CardTitle>Medications</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-2">
-              {emrMedications.map((m) => (
-                <div key={m.id} className="flex items-center justify-between rounded-lg border border-border px-3 py-2">
-                  <div>
-                    <p className="text-sm font-medium">{m.name}</p>
-                    <p className="text-xs text-muted-foreground">{m.dose}</p>
-                  </div>
-                  <Badge variant={m.status === 'Active' ? 'success' : 'secondary'}>{m.status}</Badge>
-                </div>
-              ))}
             </CardContent>
           </Card>
 
-          <Card className="border-destructive/30 bg-destructive/[0.04]">
-            <CardHeader className="flex-row items-center gap-2">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-destructive/12 text-destructive"><AlertTriangle className="size-4" /></span>
-              <CardTitle>Allergies</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-2">
-              {emrAllergies.map((a) => (
-                <div key={a.id} className="flex items-center justify-between rounded-lg border border-border px-3 py-2">
-                  <div>
-                    <p className="text-sm font-medium">{a.allergen}</p>
-                    <p className="text-xs text-muted-foreground">{a.reaction}</p>
-                  </div>
-                  <Badge variant={a.severity === 'Severe' ? 'destructive' : a.severity === 'Moderate' ? 'warning' : 'secondary'}>{a.severity}</Badge>
+          <Card>
+            <CardHeader><CardTitle className="text-base">Latest Vitals</CardTitle></CardHeader>
+            <CardContent>
+              {vitals.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">No vitals recorded.</p> : (
+                <div className="grid grid-cols-2 gap-3">
+                  {vitals.slice(0, 6).map(v => (
+                    <div key={v.id} className="rounded-lg bg-muted/50 p-2.5 text-center">
+                      <p className="text-xs text-muted-foreground capitalize">{v.type?.replace(/_/g, ' ')}</p>
+                      <p className="text-lg font-semibold">{v.value}</p>
+                      <p className="text-[10px] text-muted-foreground">{v.date}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
             </CardContent>
           </Card>
         </div>

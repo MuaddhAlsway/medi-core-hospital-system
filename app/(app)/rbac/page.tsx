@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { Shield, Edit, Save, UserCog, Key } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -34,8 +35,8 @@ export default function RbacPage() {
 
   const fetchAll = async () => {
     const [r, u] = await Promise.all([
-      fetch('/api/rbac/roles').then((x) => x.json()),
-      fetch('/api/rbac/users').then((x) => x.json()),
+      fetch(API_BASE + '/api/rbac/roles').then((x) => x.json()),
+      fetch(API_BASE + '/api/rbac/users').then((x) => x.json()),
     ])
     setRoles(r.roles)
     setPermissions(r.permissions)
@@ -44,7 +45,7 @@ export default function RbacPage() {
   }
 
   const assignRole = async (userId: string, roleId: string) => {
-    await fetch('/api/rbac', {
+    await fetch(API_BASE + '/api/rbac', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId, roleId }),
@@ -53,7 +54,7 @@ export default function RbacPage() {
   }
 
   const togglePermission = async (roleId: string, permissionId: string, has: boolean) => {
-    await fetch('/api/rbac', {
+    await fetch(API_BASE + '/api/rbac', {
       method: has ? 'DELETE' : 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ roleId, permissionId }),

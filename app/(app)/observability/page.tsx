@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { Activity, CheckCircle2, XCircle, Timer, Database, Globe, BarChart3 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageHeader } from '@/components/dashboard/page-header'
@@ -16,7 +17,7 @@ export default function ObservabilityPage() {
 
   const fetchHealth = async () => {
     setLoading(true)
-    const r = await fetch('/api/observability')
+    const r = await fetch(API_BASE + '/api/observability')
     setHealth(await r.json())
     setLoading(false)
   }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { FileText, Upload, Download, Trash2, Search, File, Image, FileSpreadsheet, FileCode } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -67,14 +68,14 @@ export default function DocumentsPage() {
     const form = e.currentTarget
     const formData = new FormData(form)
     formData.set('category', uploadCategory)
-    await fetch('/api/documents', { method: 'POST', body: formData })
+    await fetch(API_BASE + '/api/documents', { method: 'POST', body: formData })
     setShowUpload(false)
     setUploading(false)
     fetchDocuments()
   }
 
   const handleDelete = async (id: string) => {
-    await fetch('/api/documents', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+    await fetch(API_BASE + '/api/documents', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     fetchDocuments()
   }
 

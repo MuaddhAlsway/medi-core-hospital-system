@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { CalendarDays, Users, Stethoscope, ClipboardList, Clock, AlertCircle, Activity } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageHeader } from '@/components/dashboard/page-header'
@@ -14,8 +15,8 @@ export default function DoctorDashboardPage() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/api/patients').then((r) => r.json()),
-      fetch('/api/appointments').then((r) => r.json()),
+      fetch(API_BASE + '/api/patients').then((r) => r.json()),
+      fetch(API_BASE + '/api/appointments').then((r) => r.json()),
     ]).then(([patients, appointments]) => {
       const rows = patients.rows ?? (Array.isArray(patients) ? patients : [])
       const apts = appointments.rows ?? (Array.isArray(appointments) ? appointments : [])

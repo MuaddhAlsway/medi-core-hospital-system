@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import {
   Activity, AlertTriangle, Users, Stethoscope, CalendarDays, Pill, FlaskConical,
   Receipt, BedDouble, UserCog, ScanLine, ShieldCheck, Timer, TrendingUp,
@@ -24,7 +25,7 @@ export default function CommandCenterPage() {
 
   const fetchData = useCallback(async () => {
     try {
-      const r = await fetch('/api/command-center')
+      const r = await fetch(API_BASE + '/api/command-center')
       setData(await r.json())
     } finally {
       setLoading(false)

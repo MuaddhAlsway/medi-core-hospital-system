@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { Sparkles, Send, AlertTriangle, Info, Lightbulb, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -35,10 +36,10 @@ export default function AiAssistantPage() {
 
   const fetchInsights = async () => {
     const [pR, aR, mR, iR] = await Promise.all([
-      fetch('/api/patients'),
-      fetch('/api/appointments'),
-      fetch('/api/medicines'),
-      fetch('/api/invoices'),
+      fetch(API_BASE + '/api/patients'),
+      fetch(API_BASE + '/api/appointments'),
+      fetch(API_BASE + '/api/medicines'),
+      fetch(API_BASE + '/api/invoices'),
     ])
     const patients = await pR.json()
     const appointments = await aR.json()
@@ -77,19 +78,19 @@ export default function AiAssistantPage() {
 
     try {
       if (q.includes('critical') || (q.includes('patient') && (q.includes('status') || q.includes('admitted') || q.includes('discharged') || q.includes('how many')))) {
-        const pR = await fetch('/api/patients')
+        const pR = await fetch(API_BASE + '/api/patients')
         const patients: any[] = await pR.json()
         const statuses = patients.reduce((acc: Record<string, number>, p: any) => { acc[p.status] = (acc[p.status] || 0) + 1; return acc }, {} as Record<string, number>)
         const statusSummary = Object.entries(statuses).map(([k, v]) => `${v} ${k}`).join(', ')
         answer = `There are ${patients.length} patients in total: ${statusSummary}.`
       } else if (q.includes('patient') && q.includes('name')) {
-        const pR = await fetch('/api/patients')
+        const pR = await fetch(API_BASE + '/api/patients')
         const patients: any[] = await pR.json()
         const names = patients.map(p => p.name).join(', ')
         answer = `The patients currently registered are: ${names}.`
       } else if (q.includes('patient') && (q.includes('find') || q.includes('search') || q.includes('looking for') || q.includes('where is'))) {
         const name = q.replace(/.*(?:find|search|looking for|where is|who is)\s+/i, '').trim()
-        const pR = await fetch('/api/patients')
+        const pR = await fetch(API_BASE + '/api/patients')
         const patients: any[] = await pR.json()
         const found = patients.filter(p => p.name.toLowerCase().includes(name))
         if (found.length > 0) {
@@ -99,7 +100,7 @@ export default function AiAssistantPage() {
           answer = `I couldn't find any patient matching "${name}".`
         }
       } else if (q.includes('medication') || q.includes('medicine') || q.includes('pharmacy') || q.includes('stock') || q.includes('inventory')) {
-        const mR = await fetch('/api/medicines')
+        const mR = await fetch(API_BASE + '/api/medicines')
         const meds: any[] = await mR.json()
         const lowStock = meds.filter(m => m.stock < m.reorder)
         const outOfStock = meds.filter(m => m.stock === 0)
@@ -111,13 +112,13 @@ export default function AiAssistantPage() {
           answer = `All ${meds.length} medications are well stocked. The total inventory is ${meds.reduce((a, m) => a + m.stock, 0)} units.`
         }
       } else if (q.includes('appointment') || q.includes('schedule') || q.includes('today')) {
-        const aR = await fetch('/api/appointments')
+        const aR = await fetch(API_BASE + '/api/appointments')
         const appointments: any[] = await aR.json()
         const statuses = appointments.reduce((acc: Record<string, number>, a: any) => { acc[a.status] = (acc[a.status] || 0) + 1; return acc }, {} as Record<string, number>)
         const summary = Object.entries(statuses).map(([k, v]) => `${v} ${k}`).join(', ')
         answer = `There are ${appointments.length} appointments today: ${summary}.`
       } else if (q.includes('invoice') || q.includes('billing') || q.includes('payment') || q.includes('overdue')) {
-        const iR = await fetch('/api/invoices')
+        const iR = await fetch(API_BASE + '/api/invoices')
         const invoices: any[] = await iR.json()
         const total = invoices.reduce((s, i) => s + i.amount, 0)
         const paid = invoices.reduce((s, i) => s + i.paid, 0)
@@ -125,27 +126,27 @@ export default function AiAssistantPage() {
         answer = `Total billed: $${total.toLocaleString()}, collected: $${paid.toLocaleString()}, outstanding: $${(total - paid).toLocaleString()}. `
         if (overdueCount > 0) answer += `Overdue invoices: ${overdueCount}.`
       } else if (q.includes('doctor') || q.includes('physician')) {
-        const dR = await fetch('/api/doctors')
+        const dR = await fetch(API_BASE + '/api/doctors')
         const docs: any[] = await dR.json()
         const available = docs.filter(d => d.status === 'Available')
         const specialities = docs.map(d => d.specialty).filter((v, i, a) => a.indexOf(v) === i)
         answer = `There are ${docs.length} doctors, with ${available.length} available now. Specialities: ${specialities.join(', ')}.`
       } else if (q.includes('radiology') || q.includes('x-ray') || q.includes('ct') || q.includes('mri') || q.includes('ultrasound')) {
-        const rR = await fetch('/api/radiology')
+        const rR = await fetch(API_BASE + '/api/radiology')
         const studies: any[] = await rR.json()
         const reported = studies.filter(s => s.status === 'Reported' || s.status === 'Reviewed').length
         const pending = studies.filter(s => s.status === 'Scheduled').length
         const modalities = studies.map(s => s.modality).filter((v, i, a) => a.indexOf(v) === i)
         answer = `There are ${studies.length} imaging studies: ${pending} pending, ${reported} completed. Modalities: ${modalities.join(', ')}.`
       } else if (q.includes('lab') || q.includes('test') || q.includes('sample')) {
-        const lR = await fetch('/api/lab-tests')
+        const lR = await fetch(API_BASE + '/api/lab-tests')
         const tests: any[] = await lR.json()
         const completed = tests.filter(t => t.status === 'Completed').length
         const pending = tests.filter(t => t.status === 'Pending').length
         const urgent = tests.filter(t => t.priority === 'Urgent' || t.priority === 'STAT').length
         answer = `There are ${tests.length} lab tests: ${pending} pending, ${completed} completed. Urgent/STAT: ${urgent}.`
       } else if (q.includes('bed') || q.includes('ward') || q.includes('occupancy') || q.includes('icu')) {
-        const [wR, bR] = await Promise.all([fetch('/api/wards'), fetch('/api/icu-beds')])
+        const [wR, bR] = await Promise.all([fetch(API_BASE + '/api/wards'), fetch(API_BASE + '/api/icu-beds')])
         const wards: any[] = await wR.json()
         const beds: any[] = await bR.json()
         const totalBeds = wards.reduce((s, w) => s + w.total, 0)
@@ -154,7 +155,7 @@ export default function AiAssistantPage() {
         const criticalBeds = beds.filter(b => b.status === 'critical').length
         answer = `Total beds: ${totalBeds}, occupied: ${occupied}, available: ${available}. ICU: ${beds.length} beds, ${criticalBeds} critical.`
       } else if (q.includes('staff') || q.includes('employee') || q.includes('nurse')) {
-        const sR = await fetch('/api/staff')
+        const sR = await fetch(API_BASE + '/api/staff')
         const staff: any[] = await sR.json()
         const active = staff.filter(s => s.status === 'Active').length
         const roles = staff.map(s => s.role).filter((v, i, a) => a.indexOf(v) === i)
@@ -164,7 +165,7 @@ export default function AiAssistantPage() {
       } else if (q.includes('what') && (q.includes('you') || q.includes('can'))) {
         answer = `I can provide real-time answers about: patients (count, status, search), doctors (availability, specialties), appointments (today's schedule), pharmacy (stock levels, low inventory), billing (totals, overdue), lab tests (pending, completed), radiology studies, bed occupancy, and staff. Try asking me anything!`
       } else {
-        const pR = await fetch('/api/patients')
+        const pR = await fetch(API_BASE + '/api/patients')
         const patients: any[] = await pR.json()
         const admitted = patients.filter(p => p.status === 'Admitted' || p.status === 'Critical').length
         const discharged = patients.filter(p => p.status === 'Discharged').length

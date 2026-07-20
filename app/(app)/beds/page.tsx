@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { BedDouble, Plus, Trash2 } from 'lucide-react'
 import { useSSE } from '@/hooks/use-sse'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -36,32 +37,32 @@ export default function BedsPage() {
   })
 
   const fetchData = async () => {
-    const [w, b] = await Promise.all([fetch('/api/wards'), fetch('/api/icu-beds')])
+    const [w, b] = await Promise.all([fetch(API_BASE + '/api/wards'), fetch(API_BASE + '/api/icu-beds')])
     setWards(await w.json()); setBeds(await b.json())
   }
 
   const handleSave = async () => {
-    await fetch('/api/wards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+    await fetch(API_BASE + '/api/wards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
     setShowNew(false); setForm({ name: '', total: 20, type: 'General' }); fetchData()
   }
 
   const updateBed = async (bed: string, status: string, patient_name: string | null = null) => {
-    await fetch('/api/icu-beds', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bed, status, patient_name }) })
+    await fetch(API_BASE + '/api/icu-beds', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bed, status, patient_name }) })
     fetchData()
   }
 
   const updateWard = async (id: string, occupied: number) => {
-    await fetch('/api/wards', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, occupied: Math.max(0, Math.min(wards.find(w => w.id === id)?.total ?? 99, occupied)) }) })
+    await fetch(API_BASE + '/api/wards', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, occupied: Math.max(0, Math.min(wards.find(w => w.id === id)?.total ?? 99, occupied)) }) })
     fetchData()
   }
 
   const handleDeleteWard = async (id: string) => {
-    await fetch('/api/wards', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+    await fetch(API_BASE + '/api/wards', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     fetchData()
   }
 
   const handleDeleteBed = async (bed: string) => {
-    await fetch('/api/icu-beds', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bed }) })
+    await fetch(API_BASE + '/api/icu-beds', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bed }) })
     fetchData()
   }
 

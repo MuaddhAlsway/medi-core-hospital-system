@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { Sparkles, Send, Loader2, Bot, User, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -38,7 +39,7 @@ export function CopilotPanel({
     setLoading(true)
 
     try {
-      const r = await fetch('/api/copilot', {
+      const r = await fetch(API_BASE + '/api/copilot', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: userMsg, patientId }),

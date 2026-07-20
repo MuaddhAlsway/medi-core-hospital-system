@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { Users, Plus, Search, Edit, Eye, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -32,7 +33,7 @@ export default function PatientsPage() {
   useEffect(() => { fetchPatients() }, [])
 
   const fetchPatients = async () => {
-    const r = await fetch('/api/patients')
+    const r = await fetch(API_BASE + '/api/patients')
     setPatients(await r.json())
   }
 
@@ -40,7 +41,7 @@ export default function PatientsPage() {
     const body: any = { ...form }
     body.age = parseInt(body.age)
     if (editId) body.id = editId
-    const res = await fetch('/api/patients', { method: editId ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    const res = await fetch(API_BASE + '/api/patients', { method: editId ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     if (res.ok) { setShowNew(false); setEditId(null); setForm({ ...empty }); fetchPatients() }
   }
 
@@ -51,7 +52,7 @@ export default function PatientsPage() {
   }
 
   const handleDelete = async (id: string) => {
-    await fetch('/api/patients', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+    await fetch(API_BASE + '/api/patients', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     fetchPatients()
   }
 

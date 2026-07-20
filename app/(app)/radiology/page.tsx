@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { ScanLine, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -29,21 +30,21 @@ export default function RadiologyPage() {
   const [form, setForm] = useState(empty)
 
   useEffect(() => { fetchData(); fetchRefs() }, [])
-  const fetchData = async () => { const r = await fetch('/api/radiology'); setStudies(await r.json()) }
-  const fetchRefs = async () => { const r = await fetch('/api/patients'); setPatients(await r.json()) }
+  const fetchData = async () => { const r = await fetch(API_BASE + '/api/radiology'); setStudies(await r.json()) }
+  const fetchRefs = async () => { const r = await fetch(API_BASE + '/api/patients'); setPatients(await r.json()) }
 
   const handleSave = async () => {
-    await fetch('/api/radiology', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+    await fetch(API_BASE + '/api/radiology', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
     setShow(false); setForm(empty); fetchData()
   }
 
   const updateField = async (id: string, field: string, value: string) => {
-    await fetch('/api/radiology', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, [field]: value }) })
+    await fetch(API_BASE + '/api/radiology', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, [field]: value }) })
     fetchData()
   }
 
   const handleDelete = async (id: string) => {
-    await fetch('/api/radiology', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+    await fetch(API_BASE + '/api/radiology', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     fetchData()
   }
 

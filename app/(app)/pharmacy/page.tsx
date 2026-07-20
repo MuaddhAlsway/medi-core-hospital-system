@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { Pill, Plus, AlertTriangle, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -28,20 +29,20 @@ export default function PharmacyPage() {
   const [form, setForm] = useState(empty)
 
   useEffect(() => { fetchMeds() }, [])
-  const fetchMeds = async () => { const r = await fetch('/api/medicines'); setMeds(await r.json()) }
+  const fetchMeds = async () => { const r = await fetch(API_BASE + '/api/medicines'); setMeds(await r.json()) }
 
   const handleSave = async () => {
-    await fetch('/api/medicines', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+    await fetch(API_BASE + '/api/medicines', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
     setShow(false); setForm(empty); fetchMeds()
   }
 
   const updateField = async (id: string, field: string, value: any) => {
-    await fetch('/api/medicines', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, [field]: value }) })
+    await fetch(API_BASE + '/api/medicines', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, [field]: value }) })
     fetchMeds()
   }
 
   const handleDelete = async (id: string) => {
-    await fetch('/api/medicines', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+    await fetch(API_BASE + '/api/medicines', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     fetchMeds()
   }
 

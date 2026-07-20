@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { UserCog, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -29,20 +30,20 @@ export default function StaffPage() {
   const [form, setForm] = useState(empty)
 
   useEffect(() => { fetchStaff() }, [])
-  const fetchStaff = async () => { const r = await fetch('/api/staff'); setStaff(await r.json()) }
+  const fetchStaff = async () => { const r = await fetch(API_BASE + '/api/staff'); setStaff(await r.json()) }
 
   const handleSave = async () => {
-    await fetch('/api/staff', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, attendance: parseFloat(String(form.attendance)), salary: parseFloat(String(form.salary)) }) })
+    await fetch(API_BASE + '/api/staff', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, attendance: parseFloat(String(form.attendance)), salary: parseFloat(String(form.salary)) }) })
     setShow(false); setForm(empty); fetchStaff()
   }
 
   const updateField = async (id: string, field: string, value: any) => {
-    await fetch('/api/staff', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, [field]: value }) })
+    await fetch(API_BASE + '/api/staff', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, [field]: value }) })
     fetchStaff()
   }
 
   const handleDelete = async (id: string) => {
-    await fetch('/api/staff', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+    await fetch(API_BASE + '/api/staff', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     fetchStaff()
   }
 

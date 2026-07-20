@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { useRouter } from 'next/navigation'
 
 export type User = {
@@ -52,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setToken(stored)
     let retries = 3
     const tryFetch = (): Promise<void> =>
-      fetch('/api/auth/me', { headers: { Authorization: `Bearer ${stored}` } })
+      fetch(API_BASE + '/api/auth/me', { headers: { Authorization: `Bearer ${stored}` } })
         .then((r) => r.json())
         .then((data) => {
           if (data.error) {
@@ -69,7 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const login = useCallback(async (email: string, password: string) => {
-    const res = await fetch('/api/auth/login', {
+    const res = await fetch(API_BASE + '/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
@@ -83,7 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const register = useCallback(async (data: RegisterData) => {
-    const res = await fetch('/api/auth/register', {
+    const res = await fetch(API_BASE + '/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
@@ -97,7 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     if (token) {
-      await fetch('/api/auth/logout', {
+      await fetch(API_BASE + '/api/auth/logout', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       })

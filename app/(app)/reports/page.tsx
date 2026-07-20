@@ -1,6 +1,7 @@
 'use client'
 
 import { Download } from 'lucide-react'
+import { API_BASE } from '@/lib/api-base'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { PageHeader } from '@/components/dashboard/page-header'

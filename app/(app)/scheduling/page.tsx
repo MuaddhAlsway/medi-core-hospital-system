@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { CalendarDays, Clock, Stethoscope, CheckCircle2, XCircle, TrendingUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -24,7 +25,7 @@ export default function SchedulingPage() {
   }
 
   const fetchInsights = async () => {
-    const r = await fetch('/api/scheduling/insights')
+    const r = await fetch(API_BASE + '/api/scheduling/insights')
     setInsights(await r.json())
     setLoading(false)
   }

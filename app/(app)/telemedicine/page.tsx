@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { useRouter } from 'next/navigation'
 import { Video, Phone, Clock, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -18,7 +19,7 @@ export default function TelemedicinePage() {
   useEffect(() => { fetchSessions() }, [])
 
   const fetchSessions = async () => {
-    const r = await fetch('/api/appointments')
+    const r = await fetch(API_BASE + '/api/appointments')
     const data = await r.json()
     setSessions(data.map((a: any) => ({
       id: a.id,

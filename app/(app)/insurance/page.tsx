@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { ShieldCheck, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -29,21 +30,21 @@ export default function InsurancePage() {
   const [form, setForm] = useState(empty)
 
   useEffect(() => { fetchData(); fetchRefs() }, [])
-  const fetchData = async () => { const r = await fetch('/api/claims'); setClaims(await r.json()) }
-  const fetchRefs = async () => { const r = await fetch('/api/patients'); setPatients(await r.json()) }
+  const fetchData = async () => { const r = await fetch(API_BASE + '/api/claims'); setClaims(await r.json()) }
+  const fetchRefs = async () => { const r = await fetch(API_BASE + '/api/patients'); setPatients(await r.json()) }
 
   const handleSave = async () => {
-    await fetch('/api/claims', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, amount: parseFloat(String(form.amount)) }) })
+    await fetch(API_BASE + '/api/claims', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, amount: parseFloat(String(form.amount)) }) })
     setShow(false); setForm(empty); fetchData()
   }
 
   const updateStatus = async (id: string, status: string) => {
-    await fetch('/api/claims', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status }) })
+    await fetch(API_BASE + '/api/claims', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status }) })
     fetchData()
   }
 
   const handleDelete = async (id: string) => {
-    await fetch('/api/claims', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+    await fetch(API_BASE + '/api/claims', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     fetchData()
   }
 

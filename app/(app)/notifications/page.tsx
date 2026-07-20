@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { Bell, CheckCheck, ShieldAlert, AlertTriangle, Info, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -42,7 +43,7 @@ export default function NotificationsPage() {
   }
 
   const markRead = async (id: number) => {
-    await fetch('/api/notifications', {
+    await fetch(API_BASE + '/api/notifications', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId: 'U-001', id }),
@@ -51,7 +52,7 @@ export default function NotificationsPage() {
   }
 
   const markAllRead = async () => {
-    await fetch('/api/notifications', {
+    await fetch(API_BASE + '/api/notifications', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId: 'U-001' }),

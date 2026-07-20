@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { FlaskConical, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -29,21 +30,21 @@ export default function LaboratoryPage() {
   const [form, setForm] = useState(empty)
 
   useEffect(() => { fetchTests(); fetchRefs() }, [])
-  const fetchTests = async () => { const r = await fetch('/api/lab-tests'); setTests(await r.json()) }
-  const fetchRefs = async () => { const r = await fetch('/api/patients'); setPatients(await r.json()) }
+  const fetchTests = async () => { const r = await fetch(API_BASE + '/api/lab-tests'); setTests(await r.json()) }
+  const fetchRefs = async () => { const r = await fetch(API_BASE + '/api/patients'); setPatients(await r.json()) }
 
   const handleSave = async () => {
-    await fetch('/api/lab-tests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, ordered: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false }) }) })
+    await fetch(API_BASE + '/api/lab-tests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, ordered: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false }) }) })
     setShow(false); setForm(empty); fetchTests()
   }
 
   const updateStatus = async (id: string, status: string) => {
-    await fetch('/api/lab-tests', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status }) })
+    await fetch(API_BASE + '/api/lab-tests', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status }) })
     fetchTests()
   }
 
   const handleDelete = async (id: string) => {
-    await fetch('/api/lab-tests', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+    await fetch(API_BASE + '/api/lab-tests', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     fetchTests()
   }
 

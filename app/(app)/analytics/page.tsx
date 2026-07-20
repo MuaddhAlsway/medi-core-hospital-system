@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { API_BASE } from '@/lib/api-base'
 import { TrendingUp, AlertTriangle, DollarSign, CalendarDays, FlaskConical, BarChart3 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageHeader } from '@/components/dashboard/page-header'
@@ -16,7 +17,7 @@ export default function AnalyticsPage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('/api/analytics')
+    fetch(API_BASE + '/api/analytics')
       .then((r) => r.json())
       .then(setData)
       .finally(() => setLoading(false))
